@@ -1,0 +1,67 @@
+<odoo>
+    <record id="view_insurance_claim_tree" model="ir.ui.view">
+        <field name="name">insurance.claim.tree</field>
+        <field name="model">insurance.claim</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="date_reported"/>
+                <field name="amount_claimed"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_insurance_claim_form" model="ir.ui.view">
+        <field name="name">insurance.claim.form</field>
+        <field name="model">insurance.claim</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_submit_review" type="object" string="Send to Review"
+                        modifiers="{'invisible': [['state', '!=', 'draft']]}"/>
+
+                    <button name="action_request_docs" type="object" string="Request Documents"
+                        modifiers="{'invisible': [['state', '!=', 'under_review']]}"/>
+
+                    <button name="action_approve" type="object" string="Approve"
+                        modifiers="{'invisible': [['state', 'not in', ['under_review', 'waiting_docs']]]}"/>
+
+                    <button name="action_reject" type="object" string="Reject"
+                        modifiers="{'invisible': [['state', 'not in', ['under_review', 'waiting_docs']]]}"/>
+
+                    <button name="action_mark_paid" type="object" string="Mark as Paid"
+                        modifiers="{'invisible': [['state', '!=', 'approved']]}"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="customer_id"/>
+                        <field name="policy_number"/>
+                        <field name="date_reported"/>
+                    </group>
+                    <group>
+                        <field name="amount_claimed"/>
+                        <field name="amount_approved"/>
+                    </group>
+                    <group>
+                        <field name="damage_description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_insurance_claims" model="ir.actions.act_window">
+        <field name="name">Insurance Claims</field>
+        <field name="res_model">insurance.claim</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_insurance_root" name="Insurance" sequence="10"/>
+    <menuitem id="menu_insurance_claims" name="Claims" parent="menu_insurance_root" action="action_insurance_claims" sequence="10"/>
+</odoo>

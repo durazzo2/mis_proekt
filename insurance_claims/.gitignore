@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtualenv
+odoo_venv/
+odoo_venv311/
+
+# Odoo
+*.log
+.odoo/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Odoo core
+odoo-server/
